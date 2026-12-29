@@ -1,54 +1,59 @@
-# 🛒 Blinkit Grocery Sales Power BI Dashboard
+🛒 Blinkit Grocery Sales Analysis (MySQL + Power BI)
+📘 Overview
 
-## 📘 Overview
-An interactive Power BI dashboard built during my internship to analyze Blinkit’s grocery sales data. It highlights KPIs across outlet size, type, location, fat content, and product categories, offering actionable insights for strategy.
+An analysis of Blinkit grocery sales data. MySQL is used for exploration, cleaning checks, business queries and validation. An interactive Power BI dashboard presents the results.
 
-## ⚙️ Features
-- **Interactive visuals**: KPI cards, donut charts, bar charts, line charts, and matrix tables  
-- **DAX measures**: Total Sales, Average Sales, Item Count, Average Rating  
-- **Filters & interactivity**: Slicers for outlet attributes, cross-filtering across visuals  
-- **Insights-driven analysis**: Highlights Tier 3 outlets, low-fat preference, top product categories
+🎯 Business Problem
 
-## 📂 Files Included
-| File Name                          | Description                                         |
-|-----------------------------------|-----------------------------------------------------|
-| `Blinkit_analysis.pbix`           | Power BI Desktop report file                        |
-| `dashboard_screenshots.png`       | High-res export of dashboard visuals               |
-| `Project_Report.docx` / `.gdoc`   | Structured report with embedded visuals            |
-| `Project_Report.pdf`              | Printable PDF version of the report                |
+Which product and outlet groups drive sales, and how do they compare on average sales, record count and rating?
 
-## 🚀 Installation & Usage
-1. Clone/download this repo  
-2. Open `Blinkit_analysis.pbix` in Power BI Desktop  
-3. Place `.pbix` and `.xlsx` (if used) in the same folder for refresh  
-4. View screenshots and read the report for metrics, DAX logic, and insights
+🛠️ Tools
+MySQL: data cleaning, analysis queries (CTEs, window functions) and views
+Power Query: loading and preparing the Excel data
+Power BI and DAX: dashboard and KPIs
+📂 Files
+File	Description
+BlinkIT_Grocery_Data.xlsx	Source data for Power BI
+BlinkIT_Grocery_Data.csv	Same data, imported into MySQL
+blinkit_analysis.sql	Cleaning, analysis queries and views
+Blinkit_analysis.pbix	Power BI report
+dashboard.png	Dashboard screenshot
+📸 Dashboard
 
-## 📊 Data Model & DAX
-- **Star schema:** Fact-Sales table linked with Item, Outlet, and Date dims  
-- **Measures:**
-  - `Total Sales = SUM(Sales[Sales])`
-  - `Avg Sales = AVERAGEX(...)`
-  - `Item Count = DISTINCTCOUNT(Items[ItemID])`
-  - `Avg Rating = AVERAGE(Sales[Rating])`
+Blinkit dashboard
 
-## 💡 Key Insights
-- Tier 3 outlets and medium-sized stores outperform others  
-- Low-fat items show slightly higher average sales  
-- Fruits and snacks are leading product categories  
+🧹 Data Preparation
+8,523 records and 12 columns
+Standardised LF, low fat and reg to Low Fat and Regular
+Checked for duplicates, NULLs and invalid values
+Kept 1,463 records with blank Item Weight as NULL
+Cross-checked record count and total sales between MySQL and Power BI
+📊 DAX Measures
+DAX
+Total Sales = SUM(Blinkit[Sales])
+Avg Sales = AVERAGE(Blinkit[Sales])
+Count of Items = COUNTROWS(Blinkit)
+Avg Rating = AVERAGE(Blinkit[Rating])
 
-## 🔍 Future Enhancements
-- Add forecasting with DAX or AI visuals  
-- Enable drill-through for detailed analysis  
-- Publish to Power BI Service with scheduled refresh  
+Count of Items is the number of item-outlet records, not unique products.
 
-## 🙏 Acknowledgements
-Thanks to my mentors and colleagues for their guidance, feedback, and support throughout the internship.
-
-## 📚 References
-- YouTube walkthrough: *Amazing Real Time Power BI Project | Start to End Analysis* :contentReference[oaicite:1]{index=1}  
-- GitHub: Tejassrivastava8 Blinkit Data Analysis repo :contentReference[oaicite:2]{index=2}  
-- Best practices for GitHub project READMEs :contentReference[oaicite:3]{index=3}  
-
----
-
-**Feel free to review, comment, or contribute! 😊**
+⚙️ Dashboard Features
+KPI cards, donut, bar, area and funnel charts, and an outlet type table
+Slicers for outlet location, outlet size and item type
+Metric selector for sales, average sales, item count and rating
+💡 Key Insights
+KPIs: $1.20M total sales, $141 average sales, 8,523 records
+Low Fat products contribute about 65% of sales
+Tier 3 locations lead with $472K
+Medium outlets lead with $508K
+Supermarket Type1 contributes about two thirds of sales
+Fruits and Vegetables and Snack Foods are the top categories
+🚀 How to Use
+Clone or download this repository.
+Open Blinkit_analysis.pbix in Power BI Desktop.
+To refresh, update the Excel file path under Transform data → Data source settings.
+For SQL, create the database, import the CSV as blinkit grocery data with Item Weight as Text, then run blinkit_analysis.sql.
+🔍 Future Enhancements
+Add order dates and profit data for trend and profitability analysis
+Add outlet-level comparison and drill-through
+Publish to Power BI Service
